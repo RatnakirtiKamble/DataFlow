@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: daily_revenue
+    description: "Aggregated daily revenue over time"
+    columns:
+      - name: daily_revenue
+        tests:
+          - not_null
+
+  - name: customer_lifetime_value
+    description: "Customer-level metrics for lifetime spend and order frequency"
+    columns:
+      - name: total_spent
+        tests:
+          - not_null
+
+  - name: product_performance
+    description: "Product-level performance metrics"
+    columns:
+      - name: total_sales
+        tests:
+          - not_null

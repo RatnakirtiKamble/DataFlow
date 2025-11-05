@@ -1,1 +1,5 @@
-app/.env
+.env
+seeds/
+
+test.py
+airflow/

@@ -1,0 +1,13 @@
+FROM python:3.10-slim
+
+WORKDIR /dbt
+
+RUN apt-get update && apt-get install -y git build-essential && rm -rf /var/lib/apt/lists/*
+
+# Install dbt and postgres adapter
+RUN pip install --no-cache-dir dbt-core dbt-postgres
+
+# Copy project
+COPY ./dbt_project /dbt/
+
+CMD ["bash"]

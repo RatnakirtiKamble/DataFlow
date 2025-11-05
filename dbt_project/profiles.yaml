@@ -1,0 +1,13 @@
+# dbt_project/profiles.yml
+ecommerce_profile:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      threads: 4
+      host: "{{ env_var('DBT_HOST', 'db') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER', 'dbt_user') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'dbt_pass') }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'ecommerce') }}"
+      schema: analytics

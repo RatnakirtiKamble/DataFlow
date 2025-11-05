@@ -1,16 +1,14 @@
+from __future__ import annotations
+
+from pydantic import model_validator
 from pydantic_settings import BaseSettings
 
-class Settings(BaseSettings):
-    ASYNC_DATABASE_URL: str = "sqlite:///./test.db"
-    SECRET_KEY: str = "defaultsecret"
-    ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
-    SYNC_DATABASE_URL: str = "sqlite:///./test.db"
-    NGROK_AUTH_TOKEN: str = ""
 
-    class Config:
-        env_file = ".env"
+class Settings(BaseSettings):
+    """Application settings loaded from environment (or .env during local dev)."""
+
+    ASYNC_DATABASE_URL: str | None = None
+    DBT_PROJECT_PATH: str | None = None
 
 settings = Settings()
 
-print(settings.ASYNC_DATABASE_URL)

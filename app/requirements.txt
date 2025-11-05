@@ -1,0 +1,10 @@
+fastapi == 0.120.2
+SQLAlchemy[asyncio] == 2.0.44
+aiosqlite == 0.17.0
+pydantic == 2.12.3
+pydantic-core == 2.41.4
+pydantic-settings == 2.11.0
+python-dotenv == 1.0.0
+httpx == 0.24.1
+uvicorn == 0.38.0
+asyncpg == 0.30.0
